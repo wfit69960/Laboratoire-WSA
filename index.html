@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santé en famille</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3B3A52;--soft:#7B7897;--card:rgba(255,255,255,.88);--line:#E6E0F6;--accent:#8F7BD6;--mint:#CFEBDD;--lav:#DCD3F2;--peach:#FBD9C8;--sky:#CDE4F5;--butter:#FFF1C7;--shadow:0 10px 30px rgba(143,123,214,.18)}
+@media(prefers-color-scheme:dark){:root{--ink:#EEEAFB;--soft:#B3AED0;--card:rgba(49,47,74,.88);--line:#46435f;--accent:#B9A8F5;--mint:#3f6556;--lav:#4d4378;--peach:#7a5646;--sky:#3d5a74;--butter:#6f6330;--shadow:0 10px 30px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.5;background:linear-gradient(170deg,#EFE8FC 0%,#DCEBFA 45%,#DDF3E8 100%) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){body{background:linear-gradient(170deg,#2b2750,#27384f 55%,#264438) fixed}}
+.art{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;color:var(--accent);opacity:.16}
+.art *{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end}
+.gear{background:var(--card);border:0;border-radius:50%;width:40px;height:40px;font-size:18px;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.hero{text-align:center;margin:6px 0 22px}
+.hero .ico{width:92px;height:92px;margin:0 auto 10px;filter:drop-shadow(0 8px 14px rgba(143,123,214,.3))}
+.hero h1{margin:0;font-size:30px}
+.hero p{margin:4px 0 0;color:var(--soft)}
+.card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:28px;padding:22px 20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:14px}
+h2{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:14px;color:var(--soft);margin:14px 0 5px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+textarea{min-height:84px;resize:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.photo{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--accent);border-radius:20px;padding:16px;color:var(--accent);font-weight:700;cursor:pointer;background:rgba(143,123,214,.07)}
+.photo svg{width:26px;height:26px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs div{position:relative}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+.thumbs b{position:absolute;top:-6px;right:-6px;background:var(--peach);width:22px;height:22px;border-radius:50%;text-align:center;font-size:13px;line-height:22px;cursor:pointer}
+details{margin-top:14px;color:var(--soft)}summary{cursor:pointer;font-weight:600}
+.main{width:100%;margin-top:20px;padding:15px;border:0;border-radius:20px;font:inherit;font-weight:700;font-size:16px;background:linear-gradient(135deg,var(--accent),#7aa6e0);color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(143,123,214,.35)}
+.main:disabled{opacity:.55}
+.link{background:none;border:0;color:var(--soft);font:inherit;font-weight:600;margin-top:12px;cursor:pointer;width:100%}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+.qt{font-size:20px;font-weight:700;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:18px;font:inherit;font-weight:600;cursor:pointer}
+.opt:active{background:var(--mint)}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:700;margin-bottom:10px}
+.u-faible{background:var(--mint)}.u-moderee{background:var(--butter)}.u-elevee{background:var(--peach)}.u-urgente{background:#F4A9A8;color:#3b1d1d}
+.acc{background:var(--card);border-radius:20px;padding:4px 18px;margin-top:10px;box-shadow:var(--shadow);color:var(--ink)}
+.acc summary{padding:14px 0;font-size:16px}.acc div{padding-bottom:12px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.hide{display:none!important}
+.err{background:rgba(244,169,168,.4);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:14px}
+.load{text-align:center;padding:30px 10px;color:var(--soft)}.load svg{width:60px;height:60px;color:var(--accent);animation:sw 1.6s ease-in-out infinite}
+@keyframes sw{50%{transform:translateX(10px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.load svg{animation:none}}
+.foot{margin-top:auto;padding-top:24px;text-align:center;font-size:12.5px;color:var(--soft)}
+dialog{border:0;border-radius:26px;padding:22px;width:min(92vw,420px);background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(60,50,100,.35)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="endo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="var(--peach)"/><rect x="7" y="9" width="12" height="7" rx="3" fill="#6B5FB5"/><path d="M19 12.5c9 0 8 9 0 11s-6 12 6 12h8" fill="none" stroke="#6B5FB5" stroke-width="3.2" stroke-linecap="round"/><circle cx="38" cy="35.5" r="3.6" fill="#fff" stroke="#6B5FB5" stroke-width="2.4"/><circle cx="38" cy="35.5" r="1.2" fill="#6B5FB5"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="o-endo" viewBox="0 0 48 48"><rect x="7" y="9" width="12" height="7" rx="3"/><path d="M19 12.5c9 0 8 9 0 11s-6 12 6 12h8"/><circle cx="38" cy="35.5" r="3.6"/></symbol>
+<symbol id="o-mask" viewBox="0 0 48 48"><path d="M8 17c10-4 22-4 32 0v10c0 7-7 11-16 11S8 34 8 27z"/><path d="M8 21c-5 0-5 10 0 10M40 21c5 0 5 10 0 10M14 24h20M14 28h20M16 32h16"/></symbol>
+<symbol id="o-steth" viewBox="0 0 48 48"><path d="M14 11v10a6 6 0 0 0 12 0V11M20 27v4a7 7 0 0 0 14 0v-3"/><circle cx="34" cy="25" r="3.4"/></symbol>
+<symbol id="o-pill" viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect x="9" y="17" width="30" height="14" rx="7"/><path d="M24 17v14"/></g></symbol>
+<symbol id="o-heart" viewBox="0 0 48 48"><path d="M24 38S9 29 9 19a8 8 0 0 1 15-3 8 8 0 0 1 15 3c0 10-15 19-15 19z"/><path d="M13 24h7l2-4 3 8 2-4h8"/></symbol>
+</defs></svg>
+
+<svg class="art" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<use href="#o-endo" x="-30" y="70" width="150" height="150" transform="rotate(-12 45 145)"/>
+<use href="#o-mask" x="290" y="150" width="140" height="140" transform="rotate(14 360 220)"/>
+<use href="#o-steth" x="-20" y="430" width="140" height="140" transform="rotate(10 50 500)"/>
+<use href="#o-heart" x="300" y="520" width="120" height="120" transform="rotate(-10 360 580)"/>
+<use href="#o-pill" x="30" y="690" width="110" height="110" transform="rotate(15 85 745)"/>
+<use href="#o-endo" x="250" y="700" width="140" height="140" transform="rotate(20 320 770)"/>
+</svg>
+
+<dialog id="dlg">
+  <h2>Réglages</h2>
+  <label>Clé API OpenAI</label><input id="key" type="password" placeholder="sk-..." autocomplete="off">
+  <label>Modèle</label><input id="model" value="gpt-6.2-astra">
+  <label>Raisonnement</label><select id="effort"><option>high</option><option>xhigh</option><option>max</option><option>medium</option></select>
+  <button class="main" id="saveSet">Enregistrer</button>
+  <p style="font-size:12.5px;color:var(--soft);margin:12px 0 0">La clé reste sur cet appareil.</p>
+</dialog>
+
+<div class="wrap">
+  <div class="top"><button class="gear" id="gear" aria-label="Réglages">⚙︎</button></div>
+  <div class="hero">
+    <svg class="ico" viewBox="0 0 48 48"><use href="#endo"/></svg>
+    <h1>Santé en famille</h1>
+    <p>Une photo, quelques questions.</p>
+  </div>
+
+  <section class="card" id="s1">
+    <h2>Que se passe-t-il ?</h2>
+    <label class="photo" for="files"><svg><use href="#cam"/></svg>Ajouter une photo</label>
+    <input id="files" type="file" accept="image/*" multiple class="hide">
+    <div class="thumbs" id="thumbs"></div>
+    <label>En une phrase</label>
+    <textarea id="desc" placeholder="Ex. rougeur à la gorge depuis 2 jours"></textarea>
+    <details><summary>Plus de détails</summary>
+      <label>Prénom</label><input id="who">
+      <label>Âge</label><input id="age" type="number" inputmode="numeric">
+      <label>Allergies ou traitements</label><input id="bg">
+    </details>
+    <button class="main" id="go1">Continuer</button>
+    <div id="e1"></div>
+  </section>
+
+  <section class="card hide" id="s2">
+    <div class="bar"><i id="pb"></i></div>
+    <div id="q"></div>
+  </section>
+
+  <section class="hide" id="s3"></section>
+  <section class="card load hide" id="load"><svg viewBox="0 0 48 48"><use href="#o-endo" style="fill:none;stroke:currentColor;stroke-width:2.4"/></svg><div id="lt">Analyse en cours…</div></section>
+
+  <p class="foot">Ne remplace pas un médecin. Urgence : 15 ou 112.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+$('key').value=store.get('ak','');$('model').value=store.get('am','gpt-6.2-astra');$('effort').value=store.get('ae','high');
+$('gear').onclick=()=>$('dlg').showModal();
+$('saveSet').onclick=()=>{store.set('ak',$('key').value.trim());store.set('am',$('model').value.trim());store.set('ae',$('effort').value);$('dlg').close()};
+if(!store.get('ak',''))setTimeout(()=>{try{$('dlg').showModal()}catch(e){}},300);
+
+let photos=[],questions=[],answers=[],qi=0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const show=id=>['s1','s2','s3','load'].forEach(x=>$(x).classList.toggle('hide',x!==id));
+
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(f)})}
+function thumbs(){$('thumbs').innerHTML=photos.map((p,i)=>`<div><img src="${p}" alt="Photo ${i+1}"><b data-i="${i}">×</b></div>`).join('');document.querySelectorAll('.thumbs b').forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.i,1);thumbs()})}
+$('files').onchange=async e=>{for(const f of [...e.target.files])if(photos.length<4)photos.push(await shrink(f));e.target.value='';thumbs()};
+
+const SYS=`Tu es un assistant d'information santé pour une famille, prudent et bienveillant, en français. Tu ne poses jamais de diagnostic définitif et tu ne remplaces pas un médecin. Tu signales clairement toute urgence potentielle. Tu admets l'incertitude, notamment si la photo est floue ou insuffisante. Réponds UNIQUEMENT par un objet JSON valide, sans texte autour ni markdown.`;
+async function ask(text){
+  const key=store.get('ak','');if(!key)throw new Error('Ajoutez votre clé API dans les réglages (⚙︎).');
+  const content=[{type:'input_text',text}];photos.forEach(p=>content.push({type:'input_image',image_url:p}));
+  const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:store.get('am','gpt-6.2-astra'),reasoning:{effort:store.get('ae','high')},instructions:SYS,input:[{role:'user',content}]})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||('Erreur '+r.status));
+  let t=d.output_text||(d.output||[]).flatMap(o=>o.content||[]).map(c=>c.text||'').join('');
+  t=t.replace(/```json|```/g,'');return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+}
+const profile=()=>`Patient : ${$('who').value||'?'}, ${$('age').value||'âge inconnu'} ans. Antécédents/traitements : ${$('bg').value||'aucun indiqué'}. Description : ${$('desc').value||'(aucune)'}. Photos jointes : ${photos.length}.`;
+const busy=t=>{$('lt').textContent=t;show('load')};
+
+$('go1').onclick=async()=>{
+  $('e1').innerHTML='';
+  if(!$('desc').value.trim()&&!photos.length){$('e1').innerHTML='<div class="err">Ajoutez une photo ou une phrase.</div>';return}
+  busy('Préparation des questions…');
+  try{
+    const j=await ask(profile()+`\nAnalyse photos et description. Génère 5 à 7 questions de suivi courtes et adaptées (durée, évolution, fièvre, douleur, signes d'alerte…). Format : {"questions":[{"question":"...","type":"choice","options":["...","..."]}]}. type vaut "choice" (2 à 4 options courtes) ou "text".`);
+    questions=j.questions||[];answers=[];qi=0;show('s2');renderQ();
+  }catch(e){show('s1');$('e1').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+};
+function renderQ(){
+  const q=questions[qi];$('pb').style.width=((qi)/questions.length*100)+'%';
+  $('q').innerHTML=`<p class="qt">${esc(q.question)}</p>`+((q.type==='text'||!q.options)?`<input id="ti" placeholder="Votre réponse"><button class="main" id="nx">Suivant</button>`:q.options.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join(''))+`<button class="link" id="sk">Passer</button>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>next(q.options[+b.dataset.o]));
+  if($('nx'))$('nx').onclick=()=>next($('ti').value);
+  $('sk').onclick=()=>next('non répondu');
+}
+function next(a){answers[qi]=a;qi++;qi<questions.length?renderQ():finish()}
+async function finish(){
+  busy('Analyse en cours, environ une minute…');
+  const qa=questions.map((q,i)=>`- ${q.question} → ${answers[i]||'non répondu'}`).join('\n');
+  try{
+    const j=await ask(profile()+'\nRéponses :\n'+qa+`\nDonne une analyse prudente et concise. Format : {"urgence":"faible|moderee|elevee|urgente","resume":"2 phrases max","pistes":[{"nom":"...","probabilite":"faible|moyenne|forte","pourquoi":"1 phrase"}],"conseils":["..."],"quand_consulter":["..."],"a_dire_au_medecin":["..."],"limites":"1 phrase"}`);
+    result(j);
+  }catch(e){show('s2');$('q').innerHTML='<div class="err">'+esc(e.message)+'</div><button class="main" id="rt">Réessayer</button>';$('rt').onclick=finish}
+}
+const L=a=>'<ul>'+(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function result(j){
+  const u=['faible','moderee','elevee','urgente'].includes(j.urgence)?j.urgence:'moderee';
+  const lab={faible:'Peu urgent',moderee:'À surveiller',elevee:'Consulter rapidement',urgente:'Urgent : appelez le 15'}[u];
+  $('s3').innerHTML=`<div class="card"><span class="badge u-${u}">${lab}</span><p style="margin:0">${esc(j.resume)}</p></div>
+  <details class="acc" open><summary>Pistes possibles</summary><div>${(j.pistes||[]).map(p=>`<p style="margin:6px 0"><b>${esc(p.nom)}</b> (${esc(p.probabilite)})<br>${esc(p.pourquoi)}</p>`).join('')}<small style="color:var(--soft)">${esc(j.limites)}</small></div></details>
+  <details class="acc"><summary>Conseils</summary><div>${L(j.conseils)}</div></details>
+  <details class="acc"><summary>Quand consulter</summary><div>${L(j.quand_consulter)}</div></details>
+  <details class="acc"><summary>À dire au médecin</summary><div>${L(j.a_dire_au_medecin)}</div></details>
+  <button class="main" id="again">Nouvelle consultation</button>`;
+  show('s3');window.scrollTo(0,0);
+  $('again').onclick=()=>{photos=[];thumbs();$('desc').value='';show('s1');window.scrollTo(0,0)};
+}
+</script>
+</body>
+</html>
